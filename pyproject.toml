@@ -1,0 +1,12 @@
+[project]
+name = "insightflow"
+version = "0.1.0"
+description = "Trustworthy small-business analytics, forecasting and 'ask your data'"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+markers = ["slow: end-to-end UI test (takes about a minute)"]

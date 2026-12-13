@@ -1,0 +1,15 @@
+anthropic==2.17.0
+duckdb==2.0.1
+matplotlib==3.11.2
+numpy==2.5.4
+openpyxl==3.1.5
+pandas==3.0.6
+plotly==7.2.0
+pyarrow==26.0.1
+pytest==9.2.0
+reportlab==5.0.1
+requests==2.34.2
+scipy==1.18.1
+sqlglot==30.38.0
+statsmodels==0.15.0
+streamlit==1.68.0
