@@ -126,7 +126,7 @@ def r_line(ctx: Ctx, area: bool = False) -> go.Figure:
                     kw["groupnorm"] = "percent"
         fig.add_trace(go.Scatter(**kw))
         if spec.trendline and len(g) >= 4:
-            xn = pd.to_numeric(pd.to_datetime(g["x"]).astype("int64") if np.issubdtype(g["x"].dtype, np.datetime64) else g["x"], errors="coerce").to_numpy(float)
+            xn = pd.to_numeric(pd.to_datetime(g["x"]).astype("int64") if pd.api.types.is_datetime64_any_dtype(g["x"]) else g["x"], errors="coerce").to_numpy(float)
             ok = ~np.isnan(xn) & ~np.isnan(g[col].to_numpy(float))
             if ok.sum() >= 4:
                 m, b = np.polyfit(xn[ok], g[col].to_numpy(float)[ok], 1)

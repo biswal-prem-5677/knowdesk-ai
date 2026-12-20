@@ -155,8 +155,15 @@ class ChartParser:
             import calendar
             mo, y = MONTHS[m.group(1)], int(m.group(2))
             return [Filter(dc, "between", [f"{y}-{mo:02d}-01", f"{y}-{mo:02d}-{calendar.monthrange(y, mo)[1]}"])]
-        m = re.search(r"\b(?:in|during|for|of)\s+((?:19|20)\d{2})\b", t)
-        return [Filter(dc, "between", [f"{m.group(1)}-01-01", f"{m.group(1)}-12-31"])] if m else []
+        m = re.search(r"\b(since|from|after|before|until|through|in|during|for|of|only|just)\s+((?:19|20)\d{2})\b", t)
+        if not m:
+            return []
+        w, y = m.group(1), m.group(2)
+        if w in ("since", "from", "after"):
+            return [Filter(dc, "gte", f"{y}-01-01")]
+        if w in ("before", "until", "through"):
+            return [Filter(dc, "lte", f"{y}-12-31")]
+        return [Filter(dc, "between", [f"{y}-01-01", f"{y}-12-31"])]
 
     def _numeric_filters(self, t: str, cols) -> list[Filter]:
         out = []
@@ -427,4 +434,5 @@ class ChartParser:
             if creating:
                 return self.parse_create(text)
             return mod
-        return self.parse_create(text) if self.find_cols(t) or creating else Parsed(error="Tell me what to chart, for example: 'revenue by month' or 'top 10 products by profit'.")
+        has_verb = bool(re.search(r"\b(show|plot|chart|graph|visuali[sz]e|draw|display|compare|distribution of|trend of|break\s?down)\b", t))
+        return self.parse_create(text) if self.find_cols(t) or creating or has_verb else Parsed(error="Tell me what to chart, for example: 'revenue by month' or 'top 10 products by profit'.")
