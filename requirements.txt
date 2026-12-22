@@ -12,3 +12,4 @@ openpyxl>=3.1
 requests>=2.31
 anthropic>=2.0        # only used if you add an Anthropic API key
 cryptography>=44
+python-pptx>=1.0
